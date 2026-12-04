@@ -8,19 +8,11 @@ import {
   MapPinIcon,
   MicroscopeIcon,
   PhoneIcon,
-  ShieldCheckIcon,
   SparklesIcon,
 } from '../components/Icons';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { COMPANY_INFO, QUALITY_PILLARS, THERAPEUTIC_DIVISIONS } from '../data/company';
-import { PRODUCTS, type ProductCategory } from '../data/products';
-
-const DIVISION_CATEGORY_MAP: Record<string, ProductCategory> = {
-  'neuro-pain': 'Neurology & Pain',
-  'gynae-fertility': 'Gynecology & Fertility',
-  gastro: 'Gastroenterology',
-  'hematology-bone': 'Bone & Hematology',
-};
+import { PRODUCTS } from '../data/products';
 
 export function AboutPage() {
   return (
@@ -60,12 +52,6 @@ export function AboutPage() {
                   >
                     <span>Explore {PRODUCTS.length} Products</span>
                     <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 rounded-none border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#034F04]"
-                  >
-                    <span>Partner With Us</span>
                   </Link>
                 </div>
 
@@ -206,108 +192,6 @@ export function AboutPage() {
               </div>
             </article>
           </ScrollReveal>
-        </section>
-
-        {/* Portfolio Architecture — Sharp Zero-Radius Redesign */}
-        <section className="rounded-none border border-slate-200 border-t-4 border-t-[#034F04] bg-white p-7 shadow-sm sm:p-10">
-          <ScrollReveal direction="left">
-            <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end">
-              <div className="max-w-2xl border-l-4 border-[#F70303] pl-4">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-[#D10202]">
-                  Portfolio Architecture
-                </p>
-                <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900">
-                  Four Integrated Therapeutic Pillars
-                </h2>
-                <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                  Our 2026 Visual Aid spans specialty and everyday clinical care across four core
-                  areas.
-                </p>
-              </div>
-
-              <Link
-                to="/products"
-                className="inline-flex shrink-0 items-center gap-2 self-start rounded-none border border-[#034F04] bg-[#034F04] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#086B0A] md:self-auto"
-              >
-                <span>Full Catalog ({PRODUCTS.length})</span>
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {THERAPEUTIC_DIVISIONS.map((div, idx) => {
-              const isRed = div.accent === 'red';
-              const targetCategory = DIVISION_CATEGORY_MAP[div.id] ?? 'All';
-
-              return (
-                <ScrollReveal
-                  key={div.id}
-                  direction={idx % 2 === 0 ? 'left' : 'right'}
-                  delay={(idx % 2) * 80}
-                  className="h-full"
-                >
-                  <article
-                    className={`flex h-full flex-col justify-between rounded-none border border-slate-200 border-l-4 bg-[#F7F8F7] p-6 transition hover:bg-white hover:shadow-md ${
-                      isRed ? 'border-l-[#F70303]' : 'border-l-[#034F04]'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <ShieldCheckIcon
-                            className={`h-5 w-5 shrink-0 ${
-                              isRed ? 'text-[#F70303]' : 'text-[#034F04]'
-                            }`}
-                          />
-                          <span
-                            className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                              isRed ? 'text-[#D10202]' : 'text-[#034F04]'
-                            }`}
-                          >
-                            {div.subtitle}
-                          </span>
-                        </div>
-                        <span className="text-xs font-extrabold text-slate-400">
-                          0{idx + 1}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-3 text-xl font-extrabold text-slate-900">{div.name}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {div.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 border-t border-slate-200/80 pt-4">
-                      <div className="flex flex-wrap gap-2">
-                        {div.highlights.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-none border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-[#034F04]"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-
-                      <Link
-                        to={`/products?category=${encodeURIComponent(targetCategory)}`}
-                        className={`mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider transition ${
-                          isRed
-                            ? 'text-[#D10202] hover:text-[#F70303]'
-                            : 'text-[#034F04] hover:text-[#086B0A]'
-                        }`}
-                      >
-                        <span>View {targetCategory}</span>
-                        <ArrowRightIcon className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              );
-            })}
-          </div>
         </section>
 
         {/* Formulation Standards — Sharp Zero-Radius 4-Pillar Grid */}

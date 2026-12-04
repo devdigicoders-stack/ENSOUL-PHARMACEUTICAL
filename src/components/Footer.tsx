@@ -139,7 +139,17 @@ export function Footer() {
           <p>
             © {CURRENT_YEAR} {COMPANY_INFO.name} All rights reserved.
           </p>
-          <p>Lucknow, Uttar Pradesh — Visual Aid Portfolio 2026</p>
+          <p>
+            Crafted by{' '}
+            <a
+              href="https://digicoders.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-300 underline decoration-emerald-300/60 underline-offset-2 transition hover:text-white"
+            >
+              digicoders.in
+            </a>
+          </p>
         </div>
       </div>
     </footer>

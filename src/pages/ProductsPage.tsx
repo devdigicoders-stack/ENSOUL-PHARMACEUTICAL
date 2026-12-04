@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRightIcon, PillIcon, SearchIcon, SparklesIcon, XIcon } from '../components/Icons';
 import { ProductCard } from '../components/ProductCard';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { TherapeuticFilter } from '../components/TherapeuticFilter';
 import {
   PRODUCT_CATEGORIES,
   PRODUCTS,
@@ -134,15 +133,10 @@ export function ProductsPage({ onSelectProduct }: ProductsPageProps) {
             <ScrollReveal direction="right" delay={100} className="lg:col-span-5">
               <div className="rounded-none border-t-4 border-[#F70303] bg-white p-5 text-slate-900 shadow-[0_28px_64px_-14px_rgba(0,0,0,0.45)] sm:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#034F04]">
-                      <SparklesIcon className="h-4 w-4 text-[#F70303]" />
-                      <span>Quick Catalog Finder</span>
-                    </p>
-                    <p className="mt-0.5 text-sm font-bold text-slate-900">
-                      Visual Aid Portfolio 2026
-                    </p>
-                  </div>
+                  <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#034F04]">
+                    <SparklesIcon className="h-4 w-4 text-[#F70303]" />
+                    <span>Quick Catalog Finder</span>
+                  </p>
                   <span className="rounded-none border border-[#034F04]/20 bg-[#E9F5EA] px-3 py-1 text-[11px] font-bold text-[#034F04]">
                     {filteredProducts.length} Found
                   </span>
@@ -210,20 +204,6 @@ export function ProductsPage({ onSelectProduct }: ProductsPageProps) {
         id="catalog-grid"
         className="mx-auto max-w-[1440px] scroll-mt-28 space-y-8 px-4 pt-12 sm:px-6 lg:px-10"
       >
-        {/* Sharp Category Filter & Results Strip */}
-        <ScrollReveal direction="left">
-          <TherapeuticFilter
-            selectedCategory={selectedCategory}
-            filteredCount={filteredProducts.length}
-            hasActiveFilters={selectedCategory !== 'All' || Boolean(searchQuery)}
-            onSelectCategory={handleCategoryChange}
-            onResetFilters={() => {
-              handleCategoryChange('All');
-              setSearchQuery('');
-            }}
-          />
-        </ScrollReveal>
-
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

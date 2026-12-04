@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRightIcon,
@@ -10,7 +9,6 @@ import {
 } from '../components/Icons';
 import { ProductCard } from '../components/ProductCard';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { TherapeuticFilter } from '../components/TherapeuticFilter';
 import { COMPANY_INFO, QUALITY_PILLARS, THERAPEUTIC_DIVISIONS } from '../data/company';
 import { PRODUCTS, type Product, type ProductCategory } from '../data/products';
 
@@ -26,13 +24,6 @@ const DIVISION_CATEGORY_MAP: Record<string, ProductCategory> = {
 };
 
 export function HomePage({ onSelectProduct }: HomePageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
-
-  const filteredProducts = useMemo(() => {
-    if (selectedCategory === 'All') return PRODUCTS;
-    return PRODUCTS.filter((product) => product.categories.includes(selectedCategory));
-  }, [selectedCategory]);
-
   return (
     <div className="space-y-16 pb-8">
       {/* Hero Section — Full-Width Edge-to-Edge Banner (No Card, Zero Top Gap) */}
@@ -44,20 +35,10 @@ export function HomePage({ onSelectProduct }: HomePageProps) {
         />
       </section>
 
-      {/* Therapeutic Filter + Live Filtered Product Grid (Same as Products Page) */}
-      <section className="mx-auto max-w-[1440px] space-y-8 px-4 sm:px-6 lg:px-10">
-        <ScrollReveal direction="left">
-          <TherapeuticFilter
-            selectedCategory={selectedCategory}
-            filteredCount={filteredProducts.length}
-            hasActiveFilters={selectedCategory !== 'All'}
-            onSelectCategory={setSelectedCategory}
-            onResetFilters={() => setSelectedCategory('All')}
-          />
-        </ScrollReveal>
-
+      {/* Product Grid */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product, idx) => (
+          {PRODUCTS.map((product, idx) => (
             <ScrollReveal
               key={product.id}
               direction={idx % 2 === 0 ? 'left' : 'right'}

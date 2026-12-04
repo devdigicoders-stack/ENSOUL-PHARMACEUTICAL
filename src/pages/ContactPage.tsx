@@ -50,142 +50,9 @@ export function ContactPage() {
   const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapMarkerLabel}&t=&z=15&ie=UTF8&iwloc=A&output=embed`;
 
   return (
-    <div>
-      {/* Full-Width Hero Section (No Card, Zero Top Gap) */}
-      <section className="relative w-full overflow-hidden border-b-4 border-[#F70303] bg-gradient-to-br from-[#023503] via-[#034F04] to-[#076609] text-white">
-        {/* Decorative ambient glow accents */}
-        <div className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-[#F70303]/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl" />
-
-        <div className="relative mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Left Hero Copy & Quick Actions */}
-            <ScrollReveal direction="left" className="lg:col-span-7">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-none border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-100 backdrop-blur-sm">
-                  <span className="h-2 w-2 rounded-full bg-[#F70303] shadow-[0_0_8px_#F70303]" />
-                  <span>Connect With Lucknow HQ</span>
-                </div>
-
-                <div className="space-y-3">
-                  <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl xl:text-[46px] xl:leading-[1.15]">
-                    Contact <span className="text-emerald-300">Ensoul</span>{' '}
-                    <span className="underline decoration-[#F70303] decoration-4 underline-offset-4">
-                      Pharmaceutical
-                    </span>
-                  </h1>
-                  <p className="text-sm leading-relaxed text-emerald-50/90 sm:text-base">
-                    Reach out to our Lucknow office for visual-aid product literature, medical
-                    representative support, PCD &amp; stockist partnerships, or prescribing
-                    enquiries.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href="#enquiry-form"
-                    className="ensoul-btn-red inline-flex items-center gap-2 rounded-none px-6 py-3.5 text-sm font-bold text-white"
-                  >
-                    <SendIcon className="h-4 w-4" />
-                    <span>Send Enquiry</span>
-                  </a>
-                  <a
-                    href={COMPANY_INFO.phones[0].href}
-                    className="inline-flex items-center gap-2 rounded-none border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#034F04]"
-                  >
-                    <PhoneIcon className="h-4 w-4 text-[#ff7b7b]" />
-                    <span>Call {COMPANY_INFO.phones[0].display}</span>
-                  </a>
-                </div>
-
-                {/* Quick Support Info Strip */}
-                <div className="grid grid-cols-1 gap-2.5 border-t border-white/15 pt-5 sm:grid-cols-3 sm:gap-3">
-                  <div className="rounded-none border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur-sm">
-                    <p className="text-sm font-extrabold text-white sm:text-base">Mon – Sat</p>
-                    <p className="text-[11px] font-semibold text-emerald-200">9:30 AM – 6:30 PM</p>
-                  </div>
-                  <div className="rounded-none border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur-sm">
-                    <p className="text-sm font-extrabold text-[#ff8a8a] sm:text-base">Lucknow</p>
-                    <p className="text-[11px] font-semibold text-emerald-200">
-                      Chinhat Regd. Office
-                    </p>
-                  </div>
-                  <div className="rounded-none border border-white/15 bg-white/10 px-3.5 py-3 backdrop-blur-sm">
-                    <p className="text-sm font-extrabold text-emerald-300 sm:text-base">
-                      Direct Desk
-                    </p>
-                    <p className="text-[11px] font-semibold text-emerald-200">Trade &amp; Medical</p>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Right Direct Desk Card */}
-            <ScrollReveal direction="right" delay={100} className="lg:col-span-5">
-              <div className="rounded-none border-t-4 border-[#F70303] bg-white p-5 text-slate-900 shadow-[0_28px_64px_-14px_rgba(0,0,0,0.45)] sm:p-6">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#034F04]">
-                      Direct Communication Desk
-                    </p>
-                    <p className="mt-0.5 text-sm font-bold text-slate-900">
-                      {COMPANY_INFO.shortName}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-none border border-[#034F04]/20 bg-[#E9F5EA] px-3 py-1 text-[11px] font-bold text-[#034F04]">
-                    <span className="h-2 w-2 rounded-full bg-[#034F04]" />
-                    Active Desk
-                  </span>
-                </div>
-
-                {productInterest && (
-                  <div className="mt-4 rounded-none border border-[#034F04]/20 bg-[#E9F5EA]/70 px-4 py-3 text-xs text-[#034F04]">
-                    <p className="text-[10px] font-bold uppercase tracking-wider">
-                      Selected Product Enquiry
-                    </p>
-                    <p className="mt-0.5 line-clamp-2 font-semibold text-slate-900">
-                      {productInterest}
-                    </p>
-                  </div>
-                )}
-
-                <div className="mt-4 space-y-2.5">
-                  {COMPANY_INFO.phones.map((item) => (
-                    <a
-                      key={item.raw}
-                      href={item.href}
-                      className="flex items-center justify-between rounded-none border border-slate-200 bg-[#F7F8F7] px-4 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#034F04]/40 hover:bg-[#E9F5EA] hover:text-[#034F04]"
-                    >
-                      <span className="flex items-center gap-2">
-                        <PhoneIcon className="h-4 w-4 text-[#F70303]" />
-                        {item.display}
-                      </span>
-                      <span className="text-[11px] font-semibold text-[#034F04]">Tap to Call</span>
-                    </a>
-                  ))}
-
-                  <a
-                    href={COMPANY_INFO.emailHref}
-                    className="flex items-center gap-2.5 rounded-none border border-slate-200 bg-[#F7F8F7] px-4 py-2.5 text-xs font-bold text-slate-800 transition hover:border-[#034F04]/40 hover:bg-[#E9F5EA] hover:text-[#034F04]"
-                  >
-                    <MailIcon className="h-4 w-4 shrink-0 text-[#034F04]" />
-                    <span className="truncate">{COMPANY_INFO.email}</span>
-                  </a>
-
-                  <div className="flex items-start gap-2.5 rounded-none border border-slate-200 bg-[#F7F8F7] px-4 py-3 text-xs text-slate-600">
-                    <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#F70303]" />
-                    <span>{COMPANY_INFO.fullAddress}</span>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
+    <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-10 sm:px-6 lg:px-10">
       {/* Main Grid: Contact Info Cards + Form + Google Map */}
-      <div className="mx-auto max-w-[1440px] space-y-12 px-4 pt-12 sm:px-6 lg:px-10">
-        <section className="grid gap-8 lg:grid-cols-12">
+      <section className="grid gap-8 lg:grid-cols-12">
           {/* Left Contact Cards */}
           <div className="space-y-6 lg:col-span-5">
             {/* Office Address Card */}
@@ -501,7 +368,6 @@ export function ContactPage() {
             </div>
           </section>
         </ScrollReveal>
-      </div>
     </div>
   );
 }

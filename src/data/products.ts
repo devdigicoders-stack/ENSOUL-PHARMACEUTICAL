@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
     id: 'ens-91',
     code: 'E91',
     name: 'ENS-91',
-    mark: '™',
+     image: '/image copy.png',
     composition:
       'Co-Enzyme Q10 100mg + L-Carnitine L-Tartrate 500mg + Astaxanthin 8mg + Lycopene 5000mcg + Omega-3 Fatty Acid 150mg',
     dosageForm: 'Tablets',
