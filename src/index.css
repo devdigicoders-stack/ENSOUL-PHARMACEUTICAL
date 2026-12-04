@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Ensoul Logo Palette */
+  --color-ensoul-red: #f70303;
+  --color-ensoul-red-dark: #d10202;
+  --color-ensoul-red-soft: #fef2f2;
+  --color-ensoul-green: #034f04;
+  --color-ensoul-green-mid: #0a6e0c;
+  --color-ensoul-green-light: #e9f5ea;
+  --color-ensoul-surface: #f7f8f7;
+
+  /* Elevated Soft Shadows */
+  --shadow-soft: 0 10px 30px -10px rgba(3, 79, 4, 0.1), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 14px 36px -10px rgba(3, 79, 4, 0.09), 0 6px 16px -6px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 26px 54px -14px rgba(3, 79, 4, 0.18), 0 10px 24px -8px rgba(247, 3, 3, 0.12);
+  --shadow-red-glow: 0 14px 32px -6px rgba(247, 3, 3, 0.34);
+  --shadow-green-glow: 0 18px 38px -8px rgba(3, 79, 4, 0.32);
+}
+
+@layer base {
+  html {
+    font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f8f7;
+    color: #0f172a;
+    margin: 0;
+  }
+}
+
+/* Custom utility classes for signature depth & smooth transitions */
+.ensoul-card {
+  border-radius: 1.75rem;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(3, 79, 4, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.ensoul-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(3, 79, 4, 0.18);
+}
+
+.ensoul-panel {
+  border-radius: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.ensoul-btn-red {
+  background: linear-gradient(135deg, #f70303 0%, #c90202 100%);
+  box-shadow: var(--shadow-red-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ensoul-btn-red:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 18px 36px -6px rgba(247, 3, 3, 0.42);
+}
+
+.ensoul-btn-green {
+  background: linear-gradient(135deg, #034f04 0%, #09730b 100%);
+  box-shadow: var(--shadow-green-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ensoul-btn-green:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 22px 42px -8px rgba(3, 79, 4, 0.4);
+}
+
+/* Smooth bidirectional scroll-reveal animations from left & right */
+.reveal-base {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left {
+  transform: translate3d(-44px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(44px, 0, 0);
+}
+
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hide visual scrollbar while preserving scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
